@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Ventas — Tablets</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+    --border-med: rgba(0,0,0,0.15);
+    --text: #1A1A18;
+    --text-sec: #666660;
+    --text-hint: #999992;
+    --blue-bg: #E6F1FB; --blue-text: #0C447C; --blue-accent: #185FA5;
+    --teal-bg: #E1F5EE; --teal-text: #085041; --teal-accent: #0F6E56;
+    --amber-bg: #FAEEDA; --amber-text: #633806; --amber-accent: #BA7517;
+    --coral-bg: #FAECE7; --coral-text: #712B13; --coral-accent: #993C1D;
+    --purple-bg: #EEEDFE; --purple-text: #3C3489; --purple-accent: #534AB7;
+    --green-bg: #EAF3DE; --green-text: #27500A; --green-accent: #3B6D11;
+    --gray-bg: #F1EFE8; --gray-text: #444441; --gray-accent: #5F5E5A;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 1.5rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo .logo-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 4px;
+  }
+
+  .sidebar-logo h1 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .sidebar-brands {
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-brands .brands-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 6px;
+  }
+
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    margin: 2px 2px 2px 0;
+  }
+  .brand-chip.main { background: var(--blue-bg); color: var(--blue-text); }
+  .brand-chip.other { background: var(--gray-bg); color: var(--gray-text); }
+
+  .nav-menu { padding: 0.75rem 0; flex: 1; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 1.25rem;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-sec);
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    border-left: 3px solid transparent;
+    transition: all 0.15s ease;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active {
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 500;
+    border-left-color: var(--text);
+  }
+
+  .nav-icon { font-size: 16px; flex-shrink: 0; }
+
+  .main { padding: 2rem 2.5rem; max-width: 860px; }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-header { margin-bottom: 1.75rem; }
+  .page-header .breadcrumb {
+    font-size: 12px;
+    color: var(--text-hint);
+    margin-bottom: 6px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .page-header h2 { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .page-header p { font-size: 14px; color: var(--text-sec); margin-top: 6px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-sec); line-height: 1.65; }
+  .card.featured { border: 2px solid var(--blue-accent); }
+
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-teal { background: var(--teal-bg); color: var(--teal-text); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-coral { background: var(--coral-bg); color: var(--coral-text); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .badge-green { background: var(--green-bg); color: var(--green-text); }
+  .badge-gray { background: var(--gray-bg); color: var(--gray-text); }
+
+  .tip {
+    background: var(--teal-bg);
+    border-left: 3px solid var(--teal-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--teal-text);
+    line-height: 1.6;
+  }
+  .tip strong { color: #04342C; }
+
+  .warn {
+    background: var(--amber-bg);
+    border-left: 3px solid var(--amber-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--amber-text);
+    line-height: 1.6;
+  }
+  .warn strong { color: #412402; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th {
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-hint);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+
+  .proc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .proc-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .proc-header .name { font-weight: 600; font-size: 15px; }
+  .proc-body { padding: 12px 16px; border-top: 1px solid var(--border); }
+  .proc-body p { font-size: 13px; color: var(--text-sec); line-height: 1.6; margin-bottom: 8px; }
+
+  .perf-wrap { margin-bottom: 10px; }
+  .perf-label { font-size: 11px; color: var(--text-hint); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .perf-track { background: var(--border); border-radius: 4px; height: 6px; }
+  .perf-bar { height: 6px; border-radius: 4px; }
+
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .feat-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .feat-icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .feat-item h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .feat-item p { font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+
+  .screen-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .screen-swatch {
+    height: 56px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+  }
+
+  .acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .acc-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .acc-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .acc-card p { font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; bottom: 0; top: auto; height: auto; width: 100%; border-right: none; border-top: 1px solid var(--border); flex-direction: row; z-index: 100; overflow-x: auto; }
+    .sidebar-logo, .sidebar-brands { display: none; }
+    .nav-menu { display: flex; padding: 0; }
+    .nav-item { flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 10px; border-left: none; border-top: 3px solid transparent; white-space: nowrap; }
+    .nav-item.active { border-top-color: var(--text); border-left-color: transparent; }
+    .main { padding: 1.25rem 1rem 6rem; }
+    .card-grid, .card-grid-3, .feat-grid, .acc-grid, .screen-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-tag">Manual de ventas</div>
+      <h1>Guía Tablets</h1>
+    </div>
+    <div class="sidebar-brands">
+      <div class="brands-label">Marcas principales</div>
+      <span class="brand-chip main">★ Samsung</span>
+      <div style="margin-top:4px;">
+        <span class="brand-chip other">Sky</span>
+        <span class="brand-chip other">Lenovo</span>
+        <span class="brand-chip other">Enova</span>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <button class="nav-item active" onclick="show('pantalla', this)">
+        <span class="nav-icon">📺</span> Pantalla
+      </button>
+      <button class="nav-item" onclick="show('sistema', this)">
+        <span class="nav-icon">🤖</span> Sistema Op.
+      </button>
+      <button class="nav-item" onclick="show('rendimiento', this)">
+        <span class="nav-icon">⚙️</span> Rendimiento
+      </button>
+      <button class="nav-item" onclick="show('conectividad', this)">
+        <span class="nav-icon">📡</span> Conectividad
+      </button>
+      <button class="nav-item" onclick="show('extras', this)">
+        <span class="nav-icon">✏️</span> Extras
+      </button>
+      <button class="nav-item" onclick="show('perfiles', this)">
+        <span class="nav-icon">👤</span> ¿Para quién?
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PANTALLA -->
+    <div id="sec-pantalla" class="section active">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 1</div>
+        <h2>Diseño y pantalla</h2>
+        <p>La pantalla es el corazón de una tablet — es lo que el cliente va a usar para trabajar, estudiar, ver contenido y jugar. Entender las diferencias te permite justificar el precio y cerrar la venta.</p>
+      </div>
+
+      <div class="card">
+        <h3>Tamaños disponibles</h3>
+        <table>
+          <tr><th>Tamaño</th><th>Ideal para</th><th>Frase de venta</th></tr>
+          <tr><td><strong>7" – 8"</strong></td><td>Portabilidad, niños, lectura</td><td>"Entra en cualquier cartera, ideal para llevar a todos lados."</td></tr>
+          <tr><td><strong>9" – 10"</strong></td><td>Uso general, streaming, estudio</td><td>"El equilibrio perfecto entre tamaño y comodidad para el día a día."</td></tr>
+          <tr><td><strong>11" – 12"+</strong></td><td>Trabajo, diseño, productividad</td><td>"Una pantalla grande como la de una laptop pero mucho más liviana."</td></tr>
+        </table>
+      </div>
+
+      <div class="card featured">
+        <div class="badge badge-blue">Super AMOLED — La mejor opción</div>
+        <h3>Cómo funciona: cada píxel emite su propia luz</h3>
+        <p>Sin retroiluminación. Cuando algo es negro, el píxel se <em>apaga</em> completamente. Resultado: negros reales, colores ultra vivos, contraste infinito y mayor eficiencia energética.</p>
+        <div class="screen-row">
+          <div class="screen-swatch" style="background:#000; color:#fff;">Negro real (píxel apagado)</div>
+          <div class="screen-swatch" style="background: linear-gradient(135deg,#e63946,#f4a261); color:#fff;">Colores ultravivos</div>
+        </div>
+        <p style="font-size:13px; color: var(--text-sec);">Lo encontrás en: <strong>Samsung Galaxy Tab S9, S8, Tab S7+</strong></p>
+        <div class="tip"><strong>💬 Venta:</strong> "Si le gusta ver series, dibujar o trabajar con fotos, con Super AMOLED los colores se ven igual que en la vida real. Los negros son negros de verdad, no gris oscuro."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">TFT / IPS — Buena calidad a menor precio</div>
+        <h3>Cómo funciona: retroiluminación LED + cristales líquidos</h3>
+        <p>Una luz trasera ilumina toda la pantalla constantemente. El TFT IPS mejora mucho los ángulos de visión respecto al LCD básico — los colores se ven consistentes aunque el cliente incline la tablet. Se adapta al brillo del ambiente.</p>
+        <div class="screen-row">
+          <div class="screen-swatch" style="background:#1c1c2e; color:#888; font-size:11px;">Negro "gris oscuro"</div>
+          <div class="screen-swatch" style="background:#e9ecef; color:#444;">Colores naturales y uniformes</div>
+        </div>
+        <p style="font-size:13px; color: var(--text-sec);">Lo encontrás en: <strong>Samsung Galaxy Tab A9, Tab A8, Lenovo, TCL</strong></p>
+        <div class="tip"><strong>💬 Venta:</strong> "Para el uso diario — navegar, ver videos, estudiar — es más que suficiente. Imagen nítida desde cualquier ángulo y muy buena duración de batería."</div>
+      </div>
+
+      <div class="card">
+        <h3>Resoluciones: ¿qué le digo al cliente?</h3>
+        <table>
+          <tr><th>Resolución</th><th>Calidad</th><th>Dónde aparece</th></tr>
+          <tr><td><strong>HD</strong></td><td>Básica, aceptable en pantallas pequeñas</td><td>Tablets gama entrada, 7"–8"</td></tr>
+          <tr><td><strong>Full HD</strong></td><td>Nítida, ideal para el uso general</td><td>Galaxy Tab A, Lenovo Tab gama media</td></tr>
+          <tr><td><strong>Quad HD</strong></td><td>Muy detallada, excelente para diseño</td><td>Samsung Galaxy Tab S gama alta</td></tr>
+          <tr><td><strong>4K / Ultra HD</strong></td><td>Máxima calidad, cada detalle visible</td><td>Samsung Galaxy Tab S9 Ultra</td></tr>
+        </table>
+        <div class="warn">
+          <strong>⚠️ Para el vendedor:</strong> En pantallas pequeñas (7"–8"), una resolución 4K no se aprecia mucho. La diferencia real se nota en tablets de 11" para arriba. No "vendas" 4K en una tablet chica — es mejor enfocarte en el tamaño y la tecnología de pantalla.
+        </div>
+      </div>
+    </div>
+
+    <!-- SISTEMA OPERATIVO -->
+    <div id="sec-sistema" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 2</div>
+        <h2>Sistema operativo</h2>
+        <p>La mayoría de las tablets que vendemos usan Android. Entender la diferencia entre marcas te ayuda a dirigir al cliente al modelo exacto que necesita.</p>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">Android — Google</div>
+        <h3>El sistema de casi todas las tablets</h3>
+        <p>Desarrollado por Google. Acceso a millones de apps en Google Play, integración con Gmail, Drive, Maps y YouTube. Muy fácil de usar si el cliente ya tiene un celular Android.</p>
+        <div class="tip">
+          <strong>💬 Si el cliente pregunta si es como el celular:</strong> "Exacto, funciona igual que tu celular Android — mismas apps, misma cuenta de Google, mismo WhatsApp. Solo que en pantalla grande."
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-blue">One UI — Samsung</div>
+        <h3>Android personalizado por Samsung</h3>
+        <p>Samsung agrega su propia capa encima de Android para que la experiencia en pantalla grande sea más cómoda e intuitiva. Más funciones, mejor multitarea, interfaz más pulida.</p>
+        <div class="tip"><strong>💬 Venta:</strong> "Samsung no usa Android tal cual. Le agrega su propio sistema encima para que aproveches mejor la pantalla grande — podés tener dos apps abiertas al mismo tiempo, por ejemplo."</div>
+      </div>
+
+      <div class="card">
+        <h3>¿Qué sistema le conviene a cada cliente?</h3>
+        <table>
+          <tr><th>Situación del cliente</th><th>Sistema recomendado</th><th>Por qué</th></tr>
+          <tr><td>Tiene celular Samsung o Android</td><td>Android / One UI</td><td>Misma cuenta, mismas apps, sin aprender nada nuevo</td></tr>
+          <tr><td>Para un niño o adulto mayor</td><td>Android (Samsung Tab A)</td><td>Interfaz simple, control parental fácil, precio accesible</td></tr>
+          <tr><td>Para trabajo intensivo / diseño</td><td>Samsung Tab S con One UI</td><td>Multitarea avanzada, compatibilidad con teclado y S Pen</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- RENDIMIENTO -->
+    <div id="sec-rendimiento" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 3</div>
+        <h2>Rendimiento</h2>
+        <p>Procesador, RAM y almacenamiento determinan qué tan fluida es la experiencia. Conocer las diferencias te permite ajustar la recomendación al uso real del cliente.</p>
+      </div>
+
+      <div class="proc-card">
+        <div class="proc-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">Snapdragon — Qualcomm</span>
+          <span class="badge badge-blue">Gama media y alta</span>
+        </div>
+        <div class="proc-body">
+          <p>El más potente en tablets Android. Ideal para multitarea, juegos exigentes y conectividad 5G. Lo encontrás en Samsung Galaxy Tab S de gama alta.</p>
+          <div class="perf-wrap">
+            <div class="perf-label">Rendimiento</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 92%; background: var(--blue-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Con Snapdragon podés tener 10 pestañas abiertas, editar un documento y ver una serie al mismo tiempo sin que se trabe. Es para quien le exige mucho a la tablet."</div>
+        </div>
+      </div>
+
+      <div class="proc-card">
+        <div class="proc-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">Exynos — Samsung</span>
+          <span class="badge badge-teal">Samsung Galaxy Tab</span>
+        </div>
+        <div class="proc-body">
+          <p>Procesador propio de Samsung. Muy bien optimizado con One UI. Excelente balance entre rendimiento y duración de batería. Lo encontrás en tablets Samsung de gama media y alta.</p>
+          <div class="perf-wrap">
+            <div class="perf-label">Rendimiento</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 82%; background: var(--teal-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Al ser de Samsung para Samsung, todo funciona en armonía — la cámara, la pantalla, la batería. Es como si todas las piezas hablaran el mismo idioma."</div>
+        </div>
+      </div>
+
+      <div class="proc-card">
+        <div class="proc-header" style="background: var(--amber-bg);">
+          <span class="name" style="color: var(--amber-text);">MediaTek</span>
+          <span class="badge badge-amber">Gama baja y media</span>
+        </div>
+        <div class="proc-body">
+          <p>El más común en tablets de gama media y baja (Lenovo, TCL, Samsung Tab A). Más que suficiente para uso cotidiano: navegación, redes sociales, videos, estudio.</p>
+          <div class="perf-wrap">
+            <div class="perf-label">Rendimiento</div>
+            <div class="perf-track"><div class="perf-bar" style="width: 60%; background: var(--amber-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Para ver Netflix, estudiar, usar el banco y redes sociales, MediaTek cumple perfecto. Y el precio es mucho más accesible que las opciones premium."</div>
+        </div>
+      </div>
+
+
+
+      <div class="card">
+        <h3>RAM y almacenamiento en tablets</h3>
+        <table>
+          <tr><th>Perfil del cliente</th><th>RAM sugerida</th><th>Almacenamiento</th></tr>
+          <tr><td>Básico — videos, redes, lectura</td><td>3–4 GB</td><td>32–64 GB</td></tr>
+          <tr><td>Medio — estudio, trabajo liviano</td><td>6–8 GB</td><td>128 GB</td></tr>
+          <tr><td>Intensivo — diseño, edición, juegos</td><td>8–12 GB</td><td>256–512 GB</td></tr>
+        </table>
+        <div class="tip" style="margin-top:12px;">
+          <strong>💬 Venta cruzada — microSD:</strong> "Muchas tablets tienen ranura para tarjeta microSD. Si el cliente va a guardar muchos videos o fotos, una tarjeta de 128 GB le da el doble de espacio por muy poco dinero extra."
+        </div>
+        <div class="warn">
+          <strong>⚠️ Ojo:</strong> Las tablets Samsung Tab S de gama alta ya no incluyen ranura microSD. Si el cliente quiere expandir el almacenamiento más adelante, conviene ir a un modelo con más GB de entrada.
+        </div>
+      </div>
+    </div>
+
+    <!-- CONECTIVIDAD -->
+    <div id="sec-conectividad" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 4</div>
+        <h2>Conectividad y puertos</h2>
+        <p>Una pregunta muy frecuente: "¿Necesito comprar con SIM o solo WiFi?" Acá tenés todo para responder con seguridad.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="badge badge-blue">Solo WiFi</div>
+          <h3>Para usar en casa o con datos del celular</h3>
+          <p>Se conecta a redes WiFi. No tiene ranura SIM. El cliente puede usar los datos del celular compartiéndolos por hotspot.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Si la usa en casa, en el trabajo o en lugares con WiFi, con la versión WiFi le alcanza. Y si necesita datos afuera, conecta el punto de acceso del celular en segundos."</div>
+        </div>
+        <div class="card">
+          <div class="badge badge-teal">4G / 5G (con SIM)</div>
+          <h3>Para usar en cualquier lugar sin depender del celular</h3>
+          <p>Tiene ranura para SIM. El cliente pone un chip de datos y tiene internet en cualquier lugar, aunque no tenga WiFi ni celular cerca.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Si viaja seguido, trabaja en la calle o quiere usarla de manera independiente, la versión con 4G/5G le da libertad total. No depende de nadie para tener conexión."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Puertos y conectores clave</h3>
+        <div class="acc-grid">
+          <div class="acc-card">
+            <h4>🔌 USB-C</h4>
+            <p>Carga la tablet y transfiere datos y archivos. Estándar en casi todas las tablets actuales. También permite conectar accesorios como teclados o hubs.</p>
+          </div>
+          <div class="acc-card">
+            <h4>📺 HDMI / USB-C a HDMI</h4>
+            <p>Algunos modelos permiten conectar la tablet a un televisor o monitor externo. Ideal para presentaciones o para ver películas en pantalla grande.</p>
+          </div>
+          <div class="acc-card">
+            <h4>🎧 Jack 3.5mm</h4>
+            <p>No todas las tablets lo tienen. Si el cliente usa auriculares con cable, verificar antes de vender.</p>
+          </div>
+          <div class="acc-card">
+            <h4>💾 MicroSD</h4>
+            <p>Ranura para tarjeta de memoria. Permite ampliar el almacenamiento. No disponible en todos los modelos — verificar antes de ofrecer como opción.</p>
+          </div>
+        </div>
+        <div class="warn">
+          <strong>⚠️ Venta cruzada fácil:</strong> Si el cliente compra una tablet con USB-C, ofrecé un adaptador USB-C a HDMI o un hub USB. Le sirve para conectar al televisor, cargar y usar accesorios al mismo tiempo.
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTRAS -->
+    <div id="sec-extras" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 5</div>
+        <h2>Características extra</h2>
+        <p>Las funciones que diferencian una tablet básica de una herramienta de trabajo o entretenimiento premium. Son excelentes argumentos de venta y oportunidades para venta cruzada.</p>
+      </div>
+
+      <div class="card featured">
+        <div class="badge badge-blue">S Pen — Samsung</div>
+        <h3>✏️ El lápiz óptico de Samsung</h3>
+        <p>Sensible a la presión, permite tomar notas escritas a mano, dibujar, firmar documentos y hacer anotaciones con precisión. En algunos modelos viene incluido dentro de la tablet.</p>
+        <table style="margin-top:10px;">
+          <tr><th>Modelos compatibles</th><th>¿Viene incluido?</th></tr>
+          <tr><td>Samsung Galaxy Tab S9 / S8 / S7</td><td>Sí, viene incluido en la caja</td></tr>
+          <tr><td>Samsung Galaxy Tab S6 Lite</td><td>Sí, viene incluido en la caja</td></tr>
+          <tr><td>Samsung Galaxy Tab A9+</td><td>No, se vende por separado</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Venta:</strong> "Si estudia, toma apuntes o trabaja con documentos, el S Pen es un cambiazo. Es como tener un cuaderno digital — escribís a mano y podés buscar lo que escribiste después."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">Audio</div>
+        <h3>🔊 Altavoces estéreo y Dolby Atmos</h3>
+        <p>Las tablets Samsung de gama alta tienen altavoces en ambos lados (estéreo) con tecnología Dolby Atmos, que crea un sonido envolvente y tridimensional sin auriculares.</p>
+        <div class="tip"><strong>💬 Venta:</strong> "¿Le gusta ver películas o escuchar música? Con Dolby Atmos el sonido es envolvente — como estar en el cine, sin auriculares. Hacé que el cliente lo pruebe en el local."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-purple">Seguridad biométrica</div>
+        <h3>🔐 Desbloqueo rápido y seguro</h3>
+        <p>Las tablets incluyen diferentes métodos de seguridad según el modelo:</p>
+        <div class="feat-grid" style="margin-top:10px;">
+          <div class="feat-item">
+            <div class="feat-icon">👆</div>
+            <h4>Huella dactilar</h4>
+            <p>Desbloqueo en menos de 1 segundo. Muy seguro y práctico.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">😊</div>
+            <h4>Reconocimiento facial</h4>
+            <p>Solo con mirar la tablet se desbloquea. Muy cómodo.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🔢</div>
+            <h4>PIN / Patrón</h4>
+            <p>El método más básico, disponible en todos los modelos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-amber">Accesorios y productividad</div>
+        <h3>⌨️ Teclados y fundas — Venta cruzada</h3>
+        <p>Muchas tablets son compatibles con teclados externos y fundas con soporte que las convierten en una mini laptop. Es una de las mejores oportunidades de venta cruzada.</p>
+        <table style="margin-top:10px;">
+          <tr><th>Accesorio</th><th>Para quién</th><th>Argumento de venta</th></tr>
+          <tr><td>Teclado Bluetooth / magnético</td><td>Estudiantes, trabajadores</td><td>"Con el teclado es prácticamente una laptop, pero más liviana y fácil de llevar."</td></tr>
+          <tr><td>Funda con soporte</td><td>Todos</td><td>"Protege la inversión y permite usarla de pie para ver videos o trabajar cómodo."</td></tr>
+          <tr><td>S Pen (si no viene incluido)</td><td>Creativos, estudiantes</td><td>"Le suma muchísimo valor para tomar apuntes o firmar documentos digitales."</td></tr>
+          <tr><td>Hub USB-C</td><td>Usuarios avanzados</td><td>"Conecta un mouse, pendrive, auriculares y cargador al mismo tiempo desde un solo puerto."</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">Batería</div>
+        <h3>🔋 Duración según el uso</h3>
+        <p>Las tablets tienen baterías más grandes que los celulares (en mAh), pero también consumen más por la pantalla grande. La duración real depende del uso:</p>
+        <table style="margin-top:10px;">
+          <tr><th>Uso</th><th>Duración aproximada</th></tr>
+          <tr><td>Ver videos / streaming</td><td>8 a 12 horas</td></tr>
+          <tr><td>Navegación y redes sociales</td><td>10 a 14 horas</td></tr>
+          <tr><td>Juegos exigentes</td><td>4 a 6 horas</td></tr>
+          <tr><td>Trabajo con pantalla a brillo máximo</td><td>6 a 8 horas</td></tr>
+        </table>
+        <div class="tip" style="margin-top:10px;"><strong>💬 Consejo para el cliente:</strong> Mantener la batería entre el 20% y el 80% alarga mucho su vida útil. Evitar dejarla cargando toda la noche o expuesta al calor.</div>
+      </div>
+    </div>
+
+    <!-- PERFILES -->
+    <div id="sec-perfiles" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 6</div>
+        <h2>¿Para quién es cada tablet?</h2>
+        <p>La pregunta más importante que podés hacerle al cliente: "¿Para qué la vas a usar principalmente?" Con eso, dirigís la venta sin dudar.</p>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-blue">👨‍💼 Para trabajar</div>
+        <h3>El cliente quiere reemplazar o complementar la laptop</h3>
+        <p>Necesita multitarea, compatibilidad con teclado, buena pantalla y rendimiento sólido.</p>
+        <div class="tip">
+          <strong>💬 Recomendación:</strong> Samsung Galaxy Tab S9 / S8 con teclado + S Pen. "Con esta tablet, el teclado y el S Pen tenés una estación de trabajo completa que entra en la mochila."
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">🎓 Para estudiar</div>
+        <h3>El cliente es estudiante — secundario, universitario o cursos</h3>
+        <p>Tomar apuntes, leer PDFs, hacer trabajos, videollamadas de clase.</p>
+        <div class="tip">
+          <strong>💬 Recomendación:</strong> Samsung Galaxy Tab S6 Lite (viene con S Pen incluido) o Tab A9+. "Es ideal para apuntes digitales y no tiene el precio de las tablets más premium."
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-amber">🎮 Para entretenimiento y juegos</div>
+        <h3>El cliente quiere ver series, jugar y navegar</h3>
+        <p>Pantalla grande y de calidad, buen audio, procesador fluido.</p>
+        <div class="tip">
+          <strong>💬 Recomendación:</strong> Samsung Galaxy Tab A9+ o Tab S8. "Pantalla inmersiva, altavoces estéreo con Dolby Atmos — es como tener el cine en casa."
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-purple">👧 Para niños</div>
+        <h3>El cliente busca tablet para su hijo/a</h3>
+        <p>Resistente, con control parental, precio accesible, apps educativas.</p>
+        <div class="tip">
+          <strong>💬 Recomendación:</strong> Samsung Galaxy Tab A8 o Tab A9 + funda resistente. "Android tiene controles parentales muy fáciles de configurar. Y con una funda resistente aguanta bien el uso del día a día."
+        </div>
+        <div class="warn">
+          <strong>💬 Venta cruzada:</strong> Siempre ofrecé una funda resistente para niños. Es una venta fácil y el cliente lo va a agradecer.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-gray">👵 Para adultos mayores</div>
+        <h3>El cliente compra para un familiar mayor</h3>
+        <p>Pantalla grande, texto legible, fácil de usar, accesibilidad.</p>
+        <div class="tip">
+          <strong>💬 Recomendación:</strong> Samsung Galaxy Tab A9 o A8. "Android tiene modo fácil y texto grande. La pantalla de 10" hace que todo se vea bien sin esforzar la vista."
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Resumen rápido para el vendedor</h3>
+        <table>
+          <tr><th>Perfil</th><th>Tablet recomendada</th><th>Accesorio clave</th></tr>
+          <tr><td>Trabajo / profesional</td><td>Tab S9 / S8</td><td>Teclado + S Pen</td></tr>
+          <tr><td>Estudiante</td><td>Tab S6 Lite / A9+</td><td>S Pen (incluido) + funda</td></tr>
+          <tr><td>Entretenimiento</td><td>Tab A9+ / S8</td><td>Funda con soporte</td></tr>
+          <tr><td>Niños</td><td>Tab A8 / A9</td><td>Funda resistente</td></tr>
+          <tr><td>Adultos mayores</td><td>Tab A9 / A8</td><td>Funda con soporte</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
